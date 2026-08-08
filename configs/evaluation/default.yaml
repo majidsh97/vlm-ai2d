@@ -1,0 +1,8 @@
+models:
+  base: Qwen/Qwen2-VL-7B-Instruct
+  candidate: ${VLM_ROOT}/outputs/final-model
+dataset: ${VLM_ROOT}/data/sft/eval.jsonl
+max_examples: 500
+max_new_tokens: 256
+judge_model: gpt-4o
+seed: 42

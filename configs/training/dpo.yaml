@@ -1,0 +1,21 @@
+model_name: Qwen/Qwen2-VL-7B-Instruct
+adapter_path: ${VLM_ROOT}/outputs/sft/final
+train_file: ${VLM_ROOT}/data/dpo/train.jsonl
+eval_file: ${VLM_ROOT}/data/dpo/eval.jsonl
+output_dir: ${VLM_ROOT}/outputs/dpo
+seed: 42
+bf16: true
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 5.0e-7
+num_train_epochs: 1
+beta: 0.1
+logging_steps: 10
+save_steps: 250
+eval_steps: 250
+lora:
+  r: 64
+  alpha: 128
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]

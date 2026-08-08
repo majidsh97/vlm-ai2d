@@ -1,0 +1,12 @@
+# Passed through Accelerate/Transformers TrainingArguments.
+fsdp: true
+fsdp_config:
+  activation_checkpointing: true
+  sharding_strategy: FULL_SHARD
+  auto_wrap_policy: TRANSFORMER_BASED_WRAP
+  fsdp_transformer_layer_cls_to_wrap: Qwen2VLDecoderLayer
+  fsdp_backward_prefetch: backward_pre
+  fsdp_forward_prefetch: false
+  fsdp_use_orig_params: true
+  fsdp_cpu_ram_efficient_loading: true
+  fsdp_sync_module_states: true
