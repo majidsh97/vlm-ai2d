@@ -4,6 +4,12 @@ An end-to-end baseline for LoRA SFT, multimodal DPO, GPT-4o pairwise evaluation,
 and vLLM serving. Runtime artifacts live under `/var/tmp/vlm`; only code and
 configuration live in this repository.
 
+## Results
+
+Fine-tuning improved held-out AI2D accuracy from **93.02% to 95.07%**, an
+absolute gain of **2.05 percentage points** with a paired bootstrap 95%
+confidence interval of **+0.62 to +3.70 points**.
+
 See [project goals](docs/PROJECT_GOALS.md) for measurable targets and
 [architecture](docs/ARCHITECTURE.md) for package boundaries, data contracts,
 and runtime flow.
